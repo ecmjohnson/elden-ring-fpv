@@ -1,0 +1,19 @@
+;! title Streaming: 2 km low and fast over Limgrave; blocks forced, touchdowns, no fall through
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect force block: m60_
+;! expect touch #\d+
+;! expect FLIGHT ENDED
+;! forbid tunnel guard
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   follow 40 0.5 315                ; north-west, 40 m above the ground
+118  follow 40 0 315
+121  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+124  release
+125  end
+130  stop

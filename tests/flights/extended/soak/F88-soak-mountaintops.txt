@@ -1,0 +1,44 @@
+;! title Soak: from The First Step up to the Mountaintops of the Giants and back over Caelid, 3 laps of 17 km; nothing grows
+;! status proven
+;! timeout 4200
+;! minutes 45
+;! libfpv batteryDrain = false
+;! libfpv rcLink = false
+;! libfpv recordMemoryMinutes = 1
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect cruise: done: 3 laps, .* stuck [0-6] times
+;! expect memory: nothing grows
+;! expect FLIGHT ENDED \(returned\)
+;! forbid tunnel guard
+;! forbid cleanup timeout
+;! forbid the character died
+2    warp 61423601                 ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 30 0
+28   set quiet 1                       ; the land, not the fights
+40   gate 10700 150 9900           ; Stormhill
+40   gate 10050 300 10400          ; over the cliffs into Liurnia
+40   gate 9750 250 11100           ; the lake, west of the Divine Tower
+40   gate 9950 400 11900; north along it
+40   gate 10350 600 12500          ; up to the Altus Plateau
+40   gate 10701 850 13012          ; Altus
+40   gate 10714 950 14044          ; the north of Altus
+40   gate 12078 1250 14019         ; the Forbidden Lands
+40   gate 12730 1400 13994         ; Zamor
+40   gate 13233 1800 13522         ; the Mountaintops of the Giants
+40   gate 13802 1970 13547         ; their east
+40   gate 13530 1650 14450         ; their north
+40   gate 12997 1800 13498         ; back
+40   gate 13000 500 12200          ; the sea
+40   gate 13009 350 11024          ; Dragonbarrow
+40   gate 12977 260 10107          ; the east of Caelid
+40   gate 12326 130 9316           ; the Swamp of Aeonia
+40   gate 11279 90 9248            ; the east of Limgrave
+40   gate 10746 100 9133           ; The First Step
+40   cruise 60 26 3               ; the clock stands still until it is done
+50   return                           ; Y: back to the launch spot
+90   set quiet 0
+90   stop

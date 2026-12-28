@@ -1,0 +1,24 @@
+;! title Stormveil (m10): over the castle by its doors, in, out to the east
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m10_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect legacy Enter: done
+;! expect legacy: the drone is over no legacy dungeon
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 10470 260 9760           ; over the Stormgate, the castle's doors
+36   aim_at 10420 300 9850 0.3        ; over the castle
+60   follow 40 0                      ; hover: the character is put on its floor
+80   aim_at 10700 300 9700 0.6        ; east, out over Limgrave
+110  follow 20 0
+113  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+116  release
+117  end
+123  stop

@@ -1,0 +1,42 @@
+;! title Replay from 3.7 km away, recorded in other coordinates (as after a new start of the game): the land there loads first; F9 stops it, and the drone waits for its own
+;! status proven
+;! timeout 300
+;! expect LAUNCH
+;! expect FLIGHT ENDED \(landed\)
+;! expect libfpv's origin moved
+;! expect LAUNCH
+;! expect replay: the drone is \d{4} m from where it was
+;! expect camera: a \d{4} m jump
+;! expect replay: from .* the world there loaded after
+;! expect F9: the replay stops
+;! expect replay check: \d{3,} frames: the world as in the flight in (9\d|100)
+;! expect replay: over; back to the drone .*, \d{4} m away \(0\.\d\d m from where it was\)
+;! expect replay: the flight goes on after \d+\.\d s$
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+;! forbid tunnel guard
+;! forbid panic
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   follow 30 0.7 100                ; east, 30 m over the land
+54   follow 20 0
+57   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+60   release
+61   end
+66   set new_origin 1
+68   warp 62385000                    ; an overworld grace by the gorge (m60_38_50)
+88   launch
+90   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+91   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+92   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+94   follow 5 0
+100  replay play
+135  press F9 0.2                     ; a replay's F9 stops it
+165  follow 5 0
+170  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+174  release
+175  press F9 0.2                     ; and the next one lands
+182  stop

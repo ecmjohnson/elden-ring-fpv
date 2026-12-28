@@ -1,0 +1,20 @@
+;! title Smoke: launch, arm, climb, hover, disarm, land with F9
+;! status proven
+;! expect commands loaded
+;! expect LAUNCH
+;! expect HUD option \S+ -> Off
+;! expect flight frames valid
+;! expect HUD option restored
+;! expect FLIGHT ENDED \(landed\) .* \d{2,} m flown
+;! forbid launch refused
+;! forbid END refused
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1    ; climb
+29   ch 0 0 -0.45 0 1 1 -1 -1 -1 -1   ; about hover
+35   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarm: falls to the ground
+38   release
+39   end
+45   stop

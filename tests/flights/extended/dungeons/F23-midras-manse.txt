@@ -1,0 +1,24 @@
+;! title Midra's Manse (m28_00): its door east of it, in at grace 280000, out 200 m north
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m28_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect legacy Enter: done
+;! expect legacy: the drone is over no legacy dungeon
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m61_
+;! forbid the character died
+2    warp 61464000
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto 28 80
+60   follow 40 0
+80   aim_at 12600 300 10600 0.6       ; north
+110  follow 20 0
+113  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+116  release
+117  end
+123  stop

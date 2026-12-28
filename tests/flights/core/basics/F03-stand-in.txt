@@ -1,0 +1,43 @@
+;! title The stand-in pilot: made, posed, hidden at landing, reused on a second flight
+;! status proven
+;! expect LAUNCH
+;! expect stand-in: the drone within 4 m; the character stays itself at the launch spot
+;! expect pilot: stand-in (requested|shown)
+;! expect pilot: pose \w+ -> Playing
+;! expect pilot: pose Playing\S* -> Held
+;! expect stand-in: started \(the distance
+;! expect pilot: pose Held -> Off
+;! expect pilot: stand-in hidden
+;! expect FLIGHT ENDED \(landed\)
+;! expect LAUNCH
+;! expect pilot: stand-in shown
+;! expect stand-in: started
+;! expect pilot: stand-in hidden
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the game made no stand-in
+; (After each plan's warp the game drops the stand-in and the mod makes a
+; new one: "the stand-in is gone" is expected.)
+; The stand-in starts 4 m out here (F8's default: 20 m), so that it stands
+; in 4.5 m from the launch spot, in front of the drone.
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+20   set stand_in_distance 4
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   goto_home 0 1.4 4.5              ; facing the stand-in (screenshot in chase: the pose)
+29   set view 1
+40   set view 2                       ; LOS: the stand-in is not drawn
+46   set view 0
+48   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, sticks still: the pose is let go
+54   release
+55   end
+70   launch                           ; the second flight reuses the stand-in
+72   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+73   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+74   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+76   follow 3 0
+84   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+86   release
+87   end
+92   stop

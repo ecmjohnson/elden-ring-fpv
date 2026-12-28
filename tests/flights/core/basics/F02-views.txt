@@ -1,0 +1,21 @@
+;! title Views: FPV, chase, line of sight; the drone model and its shadow
+;! status proven
+;! expect LAUNCH
+;! expect view: chase
+;! expect view: line of sight
+;! expect view: FPV
+;! expect FLIGHT ENDED \(landed\)
+;! forbid no drone model
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 3 0                       ; hover 3 m up
+30   set view 1                       ; chase (screenshot: the quad, its shadow below)
+40   set view 2                       ; line of sight from the launch spot
+50   set view 0
+52   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+54   release
+55   end
+60   stop

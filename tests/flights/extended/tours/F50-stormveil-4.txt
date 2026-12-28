@@ -1,0 +1,72 @@
+;! title Through Stormveil Castle, 4 of 4: 0.3 km between its walls
+;! status proven
+;! timeout 155
+;! libfpv cameraUptilt = 10
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect FLIGHT ENDED \(returned\)
+;! expect inspect: the flight: ([6-9]|\d\d) of the \d+ rooms of m10_00_00_00
+;! forbid cleanup timeout
+;! forbid the character died
+;! forbid rooms: .* stay as they are
+2    warp 100000                      ; Stormveil Castle
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 3 0
+28   set quiet 1                       ; the rooms, not the fights
+29   film flight
+30   goto_at 10175.2 357.8 10010.2    ; from grace 100007
+35   gate 10175.2 357.8 10010.2 3.5
+35   gate 10175.1 358.0 10008.3 4.3
+35   gate 10180.6 358.7 10001.3 5.6
+35   gate 10181.6 359.4 9999.7 4.8
+35   gate 10181.4 366.1 9992.4 6.1
+35   gate 10177.3 369.0 9987.6 8.6
+35   gate 10171.1 373.9 9983.3 7.9
+35   gate 10167.3 380.5 9981.1 6.0
+35   gate 10165.4 386.2 9981.1 5.0
+35   gate 10164.8 387.6 9982.3 4.0
+35   gate 10169.7 392.9 9989.2 5.7
+35   gate 10180.4 393.5 9998.3 9.0
+35   gate 10191.1 394.4 10007.3 9.0
+35   gate 10201.2 397.0 10016.7 7.3
+35   gate 10205.9 398.8 10021.6 3.3
+35   gate 10201.2 399.1 10034.7 8.9
+35   gate 10196.3 399.0 10047.8 7.2
+35   gate 10194.6 398.3 10052.4 4.6
+35   gate 10194.0 397.0 10053.8 3.7
+35   gate 10192.9 395.4 10053.7 4.1
+35   gate 10192.2 393.5 10053.7 4.5
+35   gate 10191.5 391.9 10054.4 4.2
+35   gate 10190.0 388.6 10055.9 5.1
+35   gate 10189.4 386.9 10058.2 5.1
+35   gate 10189.4 386.1 10059.9 3.7
+35   gate 10188.9 385.5 10061.7 4.7
+35   gate 10190.1 384.5 10064.2 5.5
+35   gate 10192.3 383.6 10066.0 4.9
+35   gate 10193.8 382.9 10066.9 3.5
+35   gate 10194.8 383.2 10068.6 4.9
+35   gate 10197.4 384.1 10082.3 9.0
+35   gate 10199.9 386.7 10095.9 2.5
+35   gate 10200.7 386.8 10095.9 2.3
+35   gate 10199.1 383.9 10082.3 8.9
+35   gate 10195.0 380.5 10069.3 5.5
+35   gate 10194.2 380.5 10067.6 4.3
+35   gate 10192.7 380.4 10066.3 3.9
+35   gate 10191.7 379.5 10064.9 3.1
+35   gate 10190.1 378.8 10065.6 4.0
+35   gate 10180.8 373.3 10074.5 9.0
+35   gate 10171.4 370.6 10084.6 9.0
+35   gate 10162.6 370.1 10095.5 9.0
+35   gate 10157.4 370.3 10104.0 8.1
+35   gate 10153.3 370.9 10114.2 4.1
+35   gate 10150.0 370.5 10116.3 5.3
+35   gate 10137.2 364.2 10123.8 9.0
+35   fly
+95   film
+95   return                           ; Y: back to the launch spot
+119  set quiet 0
+119  stop

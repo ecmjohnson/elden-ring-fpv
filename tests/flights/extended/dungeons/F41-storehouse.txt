@@ -1,0 +1,33 @@
+;! title A flight from Shadow Keep's storehouse (m21_01, loaded only from inside the keep): its floors, out into the keep, back in, out over the land, and Y from there
+;! status proven
+;! timeout 280
+;! expect warp to grace 210101 .* in m21_01
+;! expect LAUNCH
+;! expect legacy Inner: the character goes to the floor that loads m21_00_00_00
+;! expect hit .* -> .* in m21_00_00_00\)
+;! expect hit .* -> .* in m21_01_00_00\)
+;! expect Y: back to the launch spot
+;! expect legacy Inner: the character goes to the floor that loads m21_01_00_00
+;! expect legacy Inner: done
+;! expect Y: the launch spot is loaded after
+;! expect FLIGHT ENDED \(returned\)
+;! forbid Y: the launch spot didn't load
+;! forbid the character died
+;! forbid END refused
+;! forbid cleanup timeout
+2    warp 210101                      ; Storehouse, First Floor (m21_01_00)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   follow 2 0 0                     ; (low: there is a ceiling)
+34   goto_at 12506 735 12151          ; the floors above
+42   goto_at 12520 765 12184
+50   goto_at 12430 790 12215          ; up here the game has unloaded the keep
+58   goto_at 12399.2 690 11983.5      ; 100 m over the keep's Main Gate Plaza
+78   goto_at 12506 735 12151          ; back in
+95   goto_at 12399.2 690 11983.5      ; out again
+110  goto_at 12413 700 11500          ; and over the land south of the keep
+122  goto_at 12413 700 11000
+140  return                           ; Y: through the keep, back in on foot
+195  release
+200  stop

@@ -1,0 +1,78 @@
+;! title Through Raya Lucaria, 3 of 3: 0.3 km between its walls
+;! status proven
+;! timeout 151
+;! libfpv cameraUptilt = 10
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect FLIGHT ENDED \(returned\)
+;! expect inspect: the flight: (9|\d\d) of the \d+ rooms of m14_00_00_00
+;! forbid cleanup timeout
+;! forbid the character died
+;! forbid rooms: .* stay as they are
+2    warp 140001                      ; Raya Lucaria
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 3 0
+28   set quiet 1                       ; the rooms, not the fights
+29   film flight
+30   goto_at 8845.8 381.8 11712.2     ; where no grace is near
+35   gate 8845.8 381.8 11712.2 6.7
+35   gate 8839.9 387.3 11706.4 4.4
+35   gate 8838.6 387.3 11704.9 3.8
+35   gate 8837.8 385.9 11703.8 5.0
+35   gate 8836.9 382.4 11702.1 4.2
+35   gate 8835.3 373.1 11698.8 4.8
+35   gate 8832.2 367.4 11692.7 8.2
+35   gate 8827.4 364.9 11682.0 9.0
+35   gate 8821.2 365.0 11669.5 8.6
+35   gate 8817.1 365.1 11662.6 5.2
+35   gate 8817.7 364.5 11655.7 5.4
+35   gate 8816.8 365.9 11651.0 4.9
+35   gate 8817.4 374.6 11641.3 7.5
+35   gate 8817.5 386.2 11633.5 6.1
+35   gate 8816.2 397.2 11628.9 5.1
+35   gate 8816.1 398.9 11627.8 3.7
+35   gate 8816.1 400.8 11628.0 5.1
+35   gate 8816.2 402.7 11627.3 4.3
+35   gate 8816.8 404.2 11623.7 5.4
+35   gate 8817.6 404.3 11622.0 5.1
+35   gate 8819.4 403.5 11619.8 3.9
+35   gate 8819.5 401.9 11618.7 4.3
+35   gate 8819.4 400.0 11618.1 4.5
+35   gate 8817.7 398.0 11616.6 4.6
+35   gate 8817.7 395.4 11615.4 4.6
+35   gate 8819.8 389.8 11611.8 5.4
+35   gate 8821.3 388.1 11609.9 4.1
+35   gate 8825.1 387.5 11609.4 3.5
+35   gate 8826.0 387.3 11607.6 4.6
+35   gate 8826.6 387.0 11600.7 4.9
+35   gate 8827.3 387.1 11598.9 3.5
+35   gate 8829.2 387.1 11598.4 4.6
+35   gate 8832.2 387.3 11598.8 4.7
+35   gate 8837.9 390.0 11605.1 8.6
+35   gate 8846.8 394.8 11614.9 7.5
+35   gate 8850.4 396.6 11617.8 5.9
+35   gate 8857.3 397.0 11618.2 3.3
+35   gate 8858.0 395.6 11617.3 3.4
+35   gate 8855.7 393.0 11615.5 4.5
+35   gate 8855.3 391.7 11614.3 4.7
+35   gate 8855.9 388.9 11613.3 4.2
+35   gate 8856.7 387.2 11613.8 3.4
+35   gate 8857.2 386.8 11615.5 4.1
+35   gate 8857.4 386.8 11617.5 4.0
+35   gate 8858.6 386.5 11618.8 4.0
+35   gate 8861.6 386.5 11619.1 4.2
+35   gate 8863.6 386.5 11619.4 4.2
+35   gate 8865.6 386.5 11619.5 4.2
+35   gate 8867.6 386.6 11619.6 4.2
+35   gate 8872.5 386.6 11620.2 5.0
+35   gate 8876.5 386.7 11620.4 3.9
+35   gate 8881.2 388.2 11620.8 6.7
+35   fly
+91   film
+91   return                           ; Y: back to the launch spot
+115  set quiet 0
+115  stop

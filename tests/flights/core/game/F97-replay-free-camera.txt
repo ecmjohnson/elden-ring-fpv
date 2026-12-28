@@ -1,0 +1,58 @@
+;! title The replay's free camera (keys and mouse), F and Y in a replay, and the ghost that flies along
+;! status proven
+;! timeout 300
+;! expect LAUNCH
+;! expect FLIGHT ENDED \(returned\)
+;! expect LAUNCH
+;! expect autotest: replay camera 2 -> FPV_OK
+;! expect replay: \d+\.\d s of a flight
+;! expect view: pilot \(F\)
+;! expect F: back to the drone
+;! expect Y: the replay stops
+;! expect replay check: the free camera went \d*[1-9]\d*\.\d m from where it began and turned [1-9]\d*
+;! expect replay: the flight goes on after
+;! expect autotest: replay ghost 1 -> FPV_OK
+;! expect ghost: drawn at
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+;! forbid tunnel guard
+;! forbid panic
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   follow 15 0.3 45                 ; north-east, slowly
+48   return
+64   launch
+66   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+67   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+68   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+70   follow 5 0
+74   replay camera 2                  ; the free camera, then the flight
+74.7 release                          ; (the sticks would fly it too)
+75   replay play
+82   replay pause 1                   ; it flies on in a pause
+83   press W 1.0                      ; ahead
+85   press SPACE 0.5                  ; up
+87   press LOOK 0.6                   ; the mouse to the right
+90   replay pause 0
+92   replay camera 0                  ; the goggles' again
+94   press F 0.2                      ; off: the recorded drone from the game's camera
+104  press F 0.2
+110  press Y 0.2                      ; stops the replay, not the flight
+111  ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; (the release disarmed the live drone)
+112  ch 0 0 -1 0 1 1 -1 -1 -1 -1
+113  ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+114  follow 5 0 45
+118  replay ghost 1                   ; that flight again beside this one (the last
+                                      ; is this one's part before the release),
+126  follow 15 0.3 45                 ; which flies behind it
+128  set view 2                       ; both seen from the launch spot
+136  set view 0
+138  replay stop
+139  follow 10 0
+142  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+145  release
+146  end
+152  stop

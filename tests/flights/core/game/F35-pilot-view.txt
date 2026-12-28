@@ -1,0 +1,33 @@
+;! title F: the goggles off (the pilot view: the character at the launch spot and the player's, the drone flying on), back to the drone from where it walked to, then Y in the pilot view
+;! status proven
+;! timeout 150
+; The runner presses the keys for real: F takes the goggles off, W walks
+; the character (the game has the keyboard again), F goes back to the
+; drone, F again, Y ends the flight where the character stands. The drone
+; stays within the stand-in's 20 m: the character is at the launch spot
+; all along, posed (F36 has the way back from far off).
+;! expect LAUNCH
+;! expect F: goggles off at the launch spot
+;! expect view: pilot \(F\)
+;! expect the character moved [1-9][0-9]*\.[0-9] m since the mark
+;! expect F: back to the drone \(\d+ m away\); the launch spot is where the character stood
+;! expect F: goggles off
+;! expect view: pilot \(F\)
+;! expect FLIGHT ENDED \(ended in the pilot view \(Y\)\)
+;! forbid the character died
+;! forbid FLIGHT ENDED \(the character travelled
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 8 0.3                     ; up and away from the launch
+34   follow 8 0                       ; hovering 8 m up, out in front
+36   press F 0.2                      ; goggles off: the character at the launch spot
+44   set mark 1
+45   press W 1.5                      ; a few steps forward
+49   set mark 2
+50   press F 0.2                      ; back to the drone; the launch spot is here now
+58   press F 0.2                      ; goggles off again, at the new spot
+66   press Y 0.2                      ; the end, where the character stands
+72   stop

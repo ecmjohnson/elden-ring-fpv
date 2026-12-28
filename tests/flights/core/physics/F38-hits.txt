@@ -1,0 +1,25 @@
+;! title Hits: enemies hitting the stand-in break the props; parked on the ground it stands under the drone
+;! status proven
+;! timeout 200
+;! expect LAUNCH
+;! expect stand-in: started
+;! expect parked: the drone sits on
+;! expect hit #\d+: the drone was hit \(\d+ HP of \d+\): 0\.\d+ damage to each prop
+;! expect FLIGHT ENDED \(landed\)
+; Castle Morne's lower courtyard (Weeping Peninsula), where Misbegotten
+; attack whatever stands there: they hit the character (standing in) from
+; when it arrives, before or after the drone is down, and keep at it.
+; Prop damage on (F8 > Drone).
+2    warp 61423601                    ; The First Step
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+29   set damage 1
+30   goto_at 11014.6 18 7802
+42   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed: down to the ground
+50   set view 1
+51   set shot 1
+80   set damage 0
+82   end
+95   stop

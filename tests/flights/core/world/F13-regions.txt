@@ -1,0 +1,19 @@
+;! title Regions and music: crossing from Limgrave into Liurnia changes the play region
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect region: place name
+;! expect region: place name
+;! expect FLIGHT ENDED
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   altitude 480 0.9 315             ; north-west over Stormhill into Liurnia
+100  aim_at 9300 300 10500 0.3        ; down over the lake's shore
+130  follow 20 0
+133  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+136  release
+137  end
+143  stop

@@ -1,0 +1,57 @@
+;! title Soak: five flights in one script, idle between; one stand-in, nothing grows
+;! status proven
+;! timeout 400
+;! expect pilot: stand-in requested
+;! expect FLIGHT ENDED \(landed\)
+;! expect FLIGHT ENDED \(landed\)
+;! expect FLIGHT ENDED \(landed\)
+;! expect FLIGHT ENDED \(landed\)
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the player's equipment changed
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 10 0.3 0
+42  follow 10 0
+46  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+49  release
+50  end
+82   launch
+84   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+85   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+86   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+88   follow 10 0.3 72
+102  follow 10 0
+106  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+109  release
+110  end
+142   launch
+144   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+145   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+146   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+148   follow 10 0.3 144
+162  follow 10 0
+166  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+169  release
+170  end
+202   launch
+204   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+205   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+206   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+208   follow 10 0.3 216
+222  follow 10 0
+226  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+229  release
+230  end
+262   launch
+264   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+265   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+266   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+268   follow 10 0.3 288
+282  follow 10 0
+286  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+289  release
+290  end
+322   stop

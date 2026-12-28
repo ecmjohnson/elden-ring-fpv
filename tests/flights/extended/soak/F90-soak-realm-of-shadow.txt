@@ -1,0 +1,40 @@
+;! title Soak: round the Realm of Shadow, 4 laps of 10 km; nothing grows
+;! status proven
+;! timeout 4200
+;! minutes 40
+;! libfpv batteryDrain = false
+;! libfpv rcLink = false
+;! libfpv recordMemoryMinutes = 1
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect cruise: done: 4 laps, .* stuck [0-6] times
+;! expect memory: nothing grows
+;! expect FLIGHT ENDED \(returned\)
+;! forbid tunnel guard
+;! forbid cleanup timeout
+;! forbid the character died
+2    warp 61464000                 ; the Gravesite Plain (m61_46_40)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 30 0
+28   set quiet 1                       ; the land, not the fights
+40   gate 11512 400 10552          ; the west
+40   gate 11650 500 11250          ; east of Enir-Ilim's tower
+40   gate 11216 630 11720          ; the north-west
+40   gate 11924 640 12076          ; the north
+40   gate 12300 700 12650          ; round the Shadow Keep, by the north
+40   gate 12800 700 12500
+40   gate 13270 480 12292          ; the north-east
+40   gate 12971 480 11569          ; the Scadutree Base
+40   gate 12777 460 10951          ; the south of Scadu Altus
+40   gate 13300 300 10350          ; the way to the peak
+40   gate 13650 800 10250          ; Jagged Peak
+40   gate 12636 100 9889           ; down to the coast
+40   gate 12324 70 9379            ; the Cerulean Coast
+40   gate 12054 0 9081             ; its south
+40   gate 11733 20 9888            ; the Gravesite Plain
+40   cruise 60 26 4               ; the clock stands still until it is done
+50   return                           ; Y: back to the launch spot
+90   set quiet 0
+90   stop

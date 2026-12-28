@@ -1,0 +1,21 @@
+;! title Y from inside Raya Lucaria (m14) to a launch spot 3.3 km away: out by its door, home
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy Enter: done
+;! expect Y: back to the launch spot \(3\d\d\d m away
+;! expect legacy Exit: done
+;! expect Y: the launch spot is loaded
+;! expect FLIGHT ENDED \(returned\)
+;! forbid didn't load
+;! forbid the character died
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 8880 500 11650           ; over the academy
+31   follow 60 0
+60   return                           ; Y
+115  release
+120  stop

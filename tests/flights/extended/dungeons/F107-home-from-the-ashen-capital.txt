@@ -1,0 +1,21 @@
+;! title Y from inside Leyndell, the Ashen Capital, which nothing leads out of: the game's own warp to the grace nearest to the launch spot
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect the character's collision: \S+ \d+ in m11_05
+;! expect Y: back to the launch spot \(\d{3} m away
+;! expect Y: the launch spot didn't load in [0-2] s; the game takes the character to the grace \d+ in m60_\S+, \d+ m from it
+;! expect FLIGHT ENDED \(the player is gone\)
+;! expect hit .* -> .* in m60_
+;! forbid the character died
+;! forbid cleanup timeout
+2    warp 65475100                    ; an overworld grace 560 m east of the capital (m60_47_51)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 11482 1215 12885         ; 80 m over its grace 110504
+60   follow 40 0
+75   return
+105  release
+106  stop

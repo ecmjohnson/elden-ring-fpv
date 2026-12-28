@@ -1,0 +1,21 @@
+;! title Walls: pressed against a wall by its thrust, let go; with unpin off it stays
+;! status proven
+; Run 2026-12-17: near The First Step `ram` found only a slope 25 m away
+; and the drone was never pinned. Needs a vertical wall nearby (a goto_at
+; to one first).
+;! expect LAUNCH
+;! expect pinned #\d+
+;! expect FLIGHT ENDED
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.4 0 1 1 -1 -1 -1 -1
+28   follow 2.5 0                     ; hover low, near walls
+32   ram 15
+32.1 ch 0 1 -0.4 0 1 1 -1 -1 -1 -1    ; full pitch into it
+36   ch 0 -1 0.1 0 1 1 -1 -1 -1 -1    ; and away
+39   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+41   release
+42   end
+47   stop

@@ -1,0 +1,38 @@
+;! title R for a drone wedged between two walls: it stays between them
+;! status proven
+;! timeout 200
+;! expect LAUNCH
+;! expect repair: drone repaired and set upright at
+;! expect repair: drone repaired and set upright at
+;! expect repair: drone repaired and set upright at
+;! expect repair: drone repaired and set upright at
+;! expect FLIGHT ENDED \(landed\)
+;! forbid sits on HitGeom 2858
+;! forbid no ground under the drone
+;! forbid cleanup timeout
+; The rocks by the way down to the Stranded Graveyard, near The First Step,
+; where F05's drone came to lie on 2026-12-26: R put it behind the rock, and
+; it fell 50 m, to HitGeom 2858 or out of the world. It slides down into the
+; gap a little each time, now and then so far that it hangs between the rocks.
+2    warp 61423601                    ; The First Step
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   goto_at 10752 98.2 9107.6        ; before the gap, until its rocks are loaded
+38   goto_at 10756.41 97.22 9105.38   ; into it
+38.1 ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed: it lies there
+39.5 repair
+46   goto_at 10756.31 97.22 9105.38
+46.1 ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+47.5 repair
+54   goto_at 10756.51 97.25 9105.4
+54.1 ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+55.5 repair
+62   goto_at 10756.41 97.3 9105.45
+62.1 repair                           ; in the air, before it falls
+68   goto_at 10752 98.2 9107.6
+72   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+75   release
+76   end
+80   stop

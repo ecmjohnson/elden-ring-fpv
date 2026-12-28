@@ -1,0 +1,30 @@
+;! title Quads switched in flight: analog NTSC, HDZero digital, a whoop, a 7 inch; the video feed follows
+;! status proven
+; Each quad's camera and VTX set the video system (libfpv presets), so the
+; video feed makes new targets for each; the frames in flight must finish
+; first (the device was lost on WARP before 7011ef5).
+;! expect LAUNCH
+;! expect autotest: preset "PropEater.* -> FPV_OK
+;! expect render: video feed targets for system 2
+;! expect autotest: preset "Fluid75 II" -> FPV_OK
+;! expect render: video feed targets for system 0
+;! expect autotest: preset "Nomade.* -> FPV_OK
+;! expect autotest: preset "Freestyler.* -> FPV_OK
+;! expect FLIGHT ENDED \(landed\)
+;! forbid render: frame failed
+;! forbid DEVICE_REMOVED|device instance has been suspended|0x887A000[5-7]
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 5 0
+32   preset PropEater(5" Racer)       ; HDZero (digital)
+40   preset Fluid75 II                ; a whoop, a cheap analog VTX
+48   preset Nomade (7" long range)    ; analog, 1 W
+56   preset Freestyler (5" 6S)        ; back to the default
+60   follow 5 0
+64   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+66   release
+67   end
+72   stop

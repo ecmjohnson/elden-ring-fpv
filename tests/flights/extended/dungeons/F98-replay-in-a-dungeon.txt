@@ -1,0 +1,99 @@
+;! title A flight through Stormveil watched from outside it: the character goes in with the replay and comes out again
+;! status proven
+;! timeout 420
+;! libfpv cameraUptilt = 10
+;! expect LAUNCH
+;! expect fly: done: .* 0 hits
+;! expect FLIGHT ENDED \(returned\)
+;! expect LAUNCH
+;! expect replay: the drone is \d{3,4} m from where it was
+;! expect replay: from .* the world there loaded after
+;! expect replay check: \d{4,} frames: the world as in the flight in (9\d|100)
+;! expect replay: over; back to the drone .*\(0\.\d\d m from where it was\)
+;! expect replay: the flight goes on after \d+\.\d s$
+;! expect FLIGHT ENDED \(landed\)
+;! forbid rooms: .* stay as they are
+;! forbid the character died
+;! forbid tunnel guard
+;! forbid panic
+2    warp 100000                      ; Stormveil Castle
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+28   follow 3 0
+28   set quiet 1                      ; the rooms, not the fights
+30   goto_at 10098.2 347.2 9943.2     ; from grace 100006
+35   gate 10098.2 347.2 9943.2 6.7
+35   gate 10104.2 347.9 9939.7 5.5
+35   gate 10106.1 347.7 9939.2 5.0
+35   gate 10109.0 347.3 9939.7 4.4
+35   gate 10110.9 347.7 9939.7 4.4
+35   gate 10112.8 348.9 9937.9 4.9
+35   gate 10112.4 350.8 9934.5 6.3
+35   gate 10107.5 356.6 9926.7 5.9
+35   gate 10101.4 356.5 9916.3 5.0
+35   gate 10101.0 356.8 9912.4 4.5
+35   gate 10101.0 357.7 9909.6 5.9
+35   gate 10101.0 359.7 9907.3 4.5
+35   gate 10101.0 366.4 9905.6 4.5
+35   gate 10101.0 367.6 9902.9 5.0
+35   gate 10100.8 367.5 9898.9 4.3
+35   gate 10100.0 367.4 9897.2 4.0
+35   gate 10095.2 366.4 9896.4 5.1
+35   gate 10093.4 366.0 9897.0 3.8
+35   gate 10092.5 365.9 9898.7 3.5
+35   gate 10092.2 365.8 9901.6 3.6
+35   gate 10091.0 366.3 9902.8 3.9
+35   gate 10082.4 369.0 9902.6 4.8
+35   gate 10080.8 369.6 9901.6 4.1
+35   gate 10078.9 372.2 9890.1 9.0
+35   gate 10080.0 372.8 9880.2 9.0
+35   gate 10085.0 372.7 9867.2 9.0
+35   gate 10091.8 373.2 9855.0 9.0
+35   gate 10099.5 375.6 9843.5 9.0
+35   gate 10106.9 381.4 9833.2 9.0
+35   gate 10111.7 386.1 9825.8 6.8
+35   gate 10118.9 386.4 9813.9 6.6
+35   gate 10122.7 386.3 9809.3 3.3
+35   gate 10126.2 385.7 9811.0 3.7
+35   gate 10126.6 385.4 9812.7 4.1
+35   gate 10125.3 384.2 9815.0 4.3
+35   gate 10124.9 382.4 9815.7 4.4
+35   gate 10124.3 381.5 9817.2 4.7
+35   gate 10122.6 380.4 9820.6 3.7
+35   gate 10123.5 379.9 9822.2 4.3
+35   gate 10128.5 378.8 9825.2 6.0
+35   gate 10134.5 373.3 9828.8 6.3
+35   gate 10144.5 366.9 9830.0 6.0
+35   gate 10152.2 366.5 9828.1 7.3
+35   gate 10157.9 366.8 9826.5 4.2
+35   gate 10161.3 366.7 9828.4 5.6
+35   gate 10171.1 363.7 9837.7 7.9
+35   gate 10175.9 361.1 9842.0 4.9
+35   gate 10175.0 357.7 9851.3 9.0
+35   gate 10171.0 355.5 9864.5 9.0
+35   gate 10166.3 354.3 9874.3 5.7
+35   gate 10164.6 353.2 9876.4 4.8
+35   gate 10154.9 348.3 9876.9 9.0
+35   gate 10141.2 345.6 9877.6 9.0
+35   gate 10135.2 345.2 9880.9 8.4
+35   gate 10131.9 345.1 9887.0 8.5
+35   gate 10132.8 345.2 9894.8 9.0
+35   gate 10139.2 346.3 9902.3 9.0
+35   gate 10150.2 351.2 9909.3 9.0
+35   fly
+115  return
+139  set quiet 0
+140  warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+160  launch
+162  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+163  ch 0 0 -1 0 1 1 -1 -1 -1 -1
+164  ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+166  follow 5 0
+170  replay play
+290  replay stop
+310  follow 5 0
+315  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+318  release
+319  end
+325  stop

@@ -1,0 +1,32 @@
+;! title The drone on a lift: Shadow Keep's storehouse lift, 80 m down and up again (or up and down: lifts stay where they were left)
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect lift: the drone on body \d+ .*a motion of its own: true
+;! expect lift: body \d+ went [+-](7|8)\d.*; the drone rode the lift
+;! expect lift: body \d+ went [+-](7|8)\d.*; the drone rode the lift
+;! expect Y: the launch spot is loaded after
+;! expect FLIGHT ENDED \(returned\)
+;! forbid tunnel guard #
+;! forbid ray guard: the drone's centre
+;! forbid the character died
+2    warp 210101                      ; Storehouse, First Floor (m21_01)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   follow 1.5 0 0                   ; (low: there is a ceiling)
+33   goto_lift 12515.6 694 614 12110.3
+34   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; set down on its plate: it goes
+34.8 set lift_log 1
+60   set lift_log 2
+61   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+62   follow 3 0 0                     ; off it: it goes again only for someone stepping on
+67   goto_lift 12515.6 694 614 12110.3
+68   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+68.8 set lift_log 1
+94   set lift_log 2
+95   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+96   follow 1.5 0 0
+100  return                           ; Y
+140  release
+145  stop

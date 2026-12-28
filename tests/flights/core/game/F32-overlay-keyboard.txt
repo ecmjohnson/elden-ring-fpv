@@ -1,0 +1,22 @@
+;! title The F8 overlay on foot: the game gets no keys while it is open
+;! status proven
+; The control first: W with the overlay closed walks the character (the
+; key reaches the game), then the same W with the overlay open must not.
+; The game reads the keyboard through DirectInput, past the Steam
+; overlay's keyboard wrapper: before 2026-12-19 only the mouse's wrapper
+; was detoured and W walked 3.9 m with the overlay open.
+;! expect autotest: the character moved ([1-9]|\d\d+)\.\d m since the mark
+;! expect input: the overlay is open
+;! expect dinput: Keyboard button 0x11 held back from the game
+;! expect autotest: the character moved 0\.\d m since the mark
+;! expect input: the overlay is closed
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   set mark 1
+22.5 press W 1.0                      ; the overlay closed: the character walks
+26   set mark 2
+27   press F8 0.2                     ; the overlay, on foot
+30   set mark 1
+30.5 press W 1.0                      ; the character must not walk now
+34   set mark 2
+35   press ESC 0.2
+40   stop

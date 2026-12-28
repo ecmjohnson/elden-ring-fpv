@@ -1,0 +1,19 @@
+;! title The last flight of an earlier start of the game (run it with another plan: F95), watched in this one
+;! status proven
+;! ini probe = 0
+;! expect LAUNCH
+;! expect autotest: replay play 0 -> FPV_OK
+;! expect replay: \d+\.\d s of a flight
+;! forbid doesn't say where it was flown
+;! expect replay check: \d{3,} frames: the world as in the flight in (9\d|100)
+;! expect replay: the flight goes on after
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+;! forbid tunnel guard
+;! forbid panic
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+26   replay play                      ; (this flight, never armed, is not saved)
+56   replay stop
+75   end
+82   stop

@@ -1,0 +1,28 @@
+;! title The F8 overlay on foot and in flight: the game gets no clicks while it is open, F9 into it changes nothing, Esc closes it
+;! status proven
+;! expect input: the overlay is open
+;! expect dinput: Mouse button 0x0 held back from the game
+;! expect input: the overlay is closed
+;! expect LAUNCH
+;! expect input: the overlay is open
+;! expect input: the overlay is closed
+;! expect FLIGHT ENDED \(landed\)
+;! forbid launch refused
+; The keyboard with the overlay open: F32.
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   press F8 0.2                     ; the overlay, on foot
+25   press LCLICK 0.2                 ; a click into the overlay: no attack
+27   press WHEEL 0.1                  ; the wheel scrolls the overlay
+29   press ESC 0.2                    ; closes the overlay (not the game's menu)
+34   launch
+36   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+37   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+38   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+40   follow 4 0
+44   press F8 0.2                     ; the overlay, in flight
+47   press F9 0.2                     ; into the overlay: the flight goes on
+50   press F8 0.2                     ; closed again
+54   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+56   release
+57   end
+62   stop

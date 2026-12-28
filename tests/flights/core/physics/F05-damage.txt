@@ -1,0 +1,29 @@
+;! title Hits and damage: a hard hit at speed, the trace after it, repair
+;! status proven
+;! expect LAUNCH
+;! expect autotest: ram: wall
+;! expect trace #1 after a [\d.]+ m/s hit
+;! expect repair: drone repaired
+;! expect FLIGHT ENDED
+;! forbid cleanup timeout
+; Low and slow before the ram, as F04: from higher up `ram` finds no wall
+; near The First Step (2026-12-19: the drone was still 28 m up at t 30).
+1    set damage 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.4 0 1 1 -1 -1 -1 -1
+28   follow 2.5 0                     ; hover low, near walls
+32   ram 15
+32.1 ch 0 1 -0.4 0 1 1 -1 -1 -1 -1    ; full pitch into it (as F04: with more throttle it climbs over)
+36   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+38   repair
+40   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+41   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+43   follow 3 0                       ; it flies again
+48   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+50   release
+51   end
+56   set damage 0
+57   stop

@@ -1,0 +1,21 @@
+;! title Leyndell, the Ashen Capital (m11_05): in by its door (no way out: a closed world)
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m11_05\S+ \(the character
+;! expect the character's collision: \S+ \d+ in m11_05
+; From this start the capital is loaded already: a touchdown takes the
+; character in, no door or grace (2026-12-19).
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+2    warp 65475100                    ; an overworld grace 560 m east of the capital (m60_47_51)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 11482 1215 12885         ; 80 m over its grace 110504 (goto 11 picks m11_10, the Roundtable)
+60   follow 40 0
+75   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+78   release
+79   end                              ; lands in the capital: the next plan warps out
+85   stop

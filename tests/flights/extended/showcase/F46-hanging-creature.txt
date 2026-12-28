@@ -1,0 +1,44 @@
+;! title Between the raised arms of the creature hanging in Shadow Keep's storehouse, up to the roof, down past it and through again
+;! status proven
+;! timeout 200
+;! libfpv cameraUptilt = 40
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect autotest: fly: \d+ m through \d+ points
+;! expect fly: done: .*at most \d\.\d+ m off the path .*, 0 hits
+;! expect FLIGHT ENDED \(returned\)
+;! forbid cleanup timeout
+; For a film of it (tools\systest.ps1 -Film, tools\gif.ps1): it comes to the
+; arms a second time the same way, for a .gif that repeats without a cut.
+2    warp 210101                      ; Shadow Keep's storehouse, First Floor (m21_01)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 2 0 0                     ; (low: there is a ceiling)
+34   goto_at 12501 733.5 12151        ; the room west of the open middle
+41   gate 12501 733.5 12151 9
+41   gate 12510 733 12151.5 13
+41   gate 12520 733.5 12152.5 15
+41   gate 12529.5 735 12160 15
+41   gate 12536.3 736.5 12176 16 roll -1
+41   gate 12540 746 12185.5 17 look 12543 795 12140
+41   gate 12542 761 12187 17 look 12543 795 12140
+41   gate 12541.5 774 12182 12 look 12543 795 12140
+41   gate 12539 779.5 12173.5 10
+41   gate 12537 772 12166 13
+41   gate 12536.8 755 12164 20
+41   gate 12538 737 12163 23
+41   gate 12541 720.5 12157.5 23
+41   gate 12542 715.5 12149 21
+41   gate 12538.5 718 12142.5 18
+41   gate 12532 725 12141 16
+41   gate 12527.5 732 12149 15
+41   gate 12529.5 735 12160 15
+41   gate 12536.3 736.5 12176 16
+41   gate 12540 746 12185.5 17
+41   gate 12542 758 12187 15
+41   film dive
+44   fly
+63   film
+65   return                           ; Y
+94   stop

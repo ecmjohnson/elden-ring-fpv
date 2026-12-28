@@ -1,0 +1,18 @@
+;! title Spirit spring: an idle quad over the spring near The First Step is blown up
+;! status proven
+;! expect LAUNCH
+;! expect spirit springs in
+;! expect spirit spring at .* the drone (enters|is in)
+;! expect FLIGHT ENDED
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   goto_at 10747.7 50 9049.7        ; 10 m over the spring in m60_42_35 (70 m jump)
+29   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle: the jet lifts it
+37   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+39   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+42   release
+43   end
+48   stop

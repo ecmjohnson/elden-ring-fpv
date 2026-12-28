@@ -1,0 +1,13 @@
+# libfpv for ELDEN RING, for Mod Engine 3 (me3): double-click this file, or
+#   me3 launch -p elden-ring-fpv.me3
+# It stays next to the mod's libfpv folder (paths are from this file).
+profileVersion = "v1"
+
+# Offline only: never set this to true with this mod.
+start_online = false
+
+[[supports]]
+game = "eldenring"
+
+[[natives]]
+path = 'libfpv/libfpv_eldenring.dll'

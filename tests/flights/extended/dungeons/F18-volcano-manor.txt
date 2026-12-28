@@ -1,0 +1,31 @@
+;! title Volcano Manor (m16): in at the grace by its front, out over the road below it
+;! status proven
+; The landing outside fails: no collision loads under the drone
+; (an open bug); the runner's cleanup ends that flight.
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m16_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect legacy Enter: done
+;! expect legacy: the drone is over no legacy dungeon
+;! expect hit 0x10\w+ -> \w+ \(\w+ \d+ in m60_
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! forbid the character died
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto 16 80
+60   follow 40 0
+80   aim_at 9200 1080 13870 0.6       ; south, past the door, over the road below the manor
+                                      ; (south-west of it is out of bounds: no floor)
+140  aim_at 9200 950 13870 0.3         ; outside again: down to
+                                      ; 40 m over the road (y 908); at 170 m over it the drone
+                                      ; finds no ground (only the far view's collision is there)
+165  follow 20 0
+168  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+171  release
+172  end
+178  stop

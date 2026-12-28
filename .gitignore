@@ -1,0 +1,8 @@
+/target
+/dist
+*.log
+autotest.txt
+autotest.started
+libfpv_eldenring.state
+/bin
+/systest-results

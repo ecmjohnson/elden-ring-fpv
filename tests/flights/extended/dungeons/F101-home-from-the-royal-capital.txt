@@ -1,0 +1,46 @@
+;! title Y from inside Leyndell, Royal Capital, to a launch spot outside its gate; then from outside back to a launch inside
+;! save one before Maliketh, with some graces of Leyndell, Royal Capital, lit
+;! status proven
+;! timeout 420
+;! expect LAUNCH
+;! expect FLIGHT ENDED \(landed\)
+;! expect LAUNCH
+;! expect the character's collision: \S+ \d+ in m11_00
+;! expect Y: back to the launch spot \(\d{3} m away
+;! expect Y: the launch spot is loaded after [0-9]\.\d s
+;! expect FLIGHT ENDED \(returned\)
+;! expect LAUNCH
+;! expect legacy: the drone is over no legacy dungeon
+;! expect Y: back to the launch spot
+;! expect Y: the launch spot is loaded after (1?[0-9])\.\d s
+;! expect FLIGHT ENDED \(returned\)
+;! forbid the character died
+2    warp 110001                      ; the capital: the game puts the character inside its main gate
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   lift 55
+31   aim_at 11500 1130 13400 0.5      ; out to the north
+60   goto_at 11478 1036 13262         ; by the grace outside the gate (Capital Rampart)
+70   follow 3 0
+76   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+80   release
+81   end
+90   launch
+92   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+93   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+94   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+96   lift 100
+97   aim_at 11480 1130 13050 0.6      ; in again
+125  goto_at 11481.6 1138 12884.3     ; the Queen's Bedchamber
+140  return                           ; Y: out to the launch spot
+175  warp 110001
+197  launch
+199   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+200   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+201   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+203  lift 55
+204  aim_at 11500 1130 13700 0.7      ; out to the north, some way
+250  return                           ; Y: back inside
+290  stop

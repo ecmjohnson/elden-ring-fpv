@@ -1,0 +1,27 @@
+;! title Saves: held back during a flight, the real file on foot, the landing's save request
+;! status proven
+;! expect saves: CreateFileW \S+\.sl2 access 0x120116 disposition 3$
+;! expect LAUNCH
+;! expect saves: CreateFileW \S+\.sl2 access 0x120116 disposition 3 \(flight: held back\)
+;! expect save requested \(landed\)
+;! expect FLIGHT ENDED \(landed\)
+;! expect saves: CreateFileW \S+\.sl2 access 0x120116 disposition 3$
+;! forbid save hooks not installed
+; save_probe opens the save file for writing as the game's saves do, and
+; closes it with nothing written: on foot it opens the save itself, during
+; a flight the mod must send it to the scratch file ("held back"). The
+; game's own saves are rare in flight (one seen, F27 2026-12-17), and it
+; doesn't act on GameMan.save_requested reliably.
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+20   save_probe                       ; on foot: the real file
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 3 0
+32   save_probe                       ; in flight: held back
+40   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+42   release
+43   end
+50   save_probe                       ; landed: the real file again
+55   stop

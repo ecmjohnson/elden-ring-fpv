@@ -1,0 +1,36 @@
+;! title Through Miquella's Haligtree, 2 of 2: 0.1 km between its walls
+;! status proven
+;! timeout 113
+;! libfpv cameraUptilt = 10
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect FLIGHT ENDED \(returned\)
+;! expect inspect: the flight: ([4-9]|\d\d) of the \d+ rooms of m15_00_00_00
+;! forbid cleanup timeout
+;! forbid the character died
+;! forbid rooms: .* stay as they are
+2    warp 150000                      ; Miquella's Haligtree
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 3 0
+28   set quiet 1                       ; the rooms, not the fights
+29   film flight
+30   goto_at 12710.2 1087.2 15353.8   ; where no grace is near
+35   gate 12710.2 1087.2 15353.8 8.6
+35   gate 12710.1 1086.6 15360.7 7.1
+35   gate 12706.6 1086.9 15366.6 6.6
+35   gate 12701.0 1087.9 15370.5 3.7
+35   gate 12700.1 1089.5 15370.9 2.8
+35   gate 12701.9 1090.8 15369.3 4.3
+35   gate 12707.2 1089.7 15364.9 7.6
+35   gate 12712.2 1087.8 15356.4 9.0
+35   gate 12718.2 1083.6 15344.5 8.1
+35   gate 12723.8 1078.8 15337.8 8.2
+35   fly
+53   film
+53   return                           ; Y: back to the launch spot
+77   set quiet 0
+77   stop

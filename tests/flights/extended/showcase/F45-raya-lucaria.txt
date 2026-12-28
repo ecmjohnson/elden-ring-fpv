@@ -1,0 +1,47 @@
+;! title Through Raya Lucaria: the debate parlor, its door, round the fountain, through the bridge, down the gorge and under the covered bridge
+;! status proven
+;! timeout 200
+;! libfpv cameraUptilt = 40
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect autotest: fly: \d+ m through \d+ points
+;! expect fly: done: .*at most \d\.\d+ m off the path .*, 0 hits
+;! expect FLIGHT ENDED \(returned\)
+;! forbid cleanup timeout
+; For a film of it (tools\systest.ps1 -Film, tools\gif.ps1). The doors of
+; the debate parlor must be open (its boss beaten).
+2    warp 140001                      ; Raya Lucaria (m14_00: lands at its main gate)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 2 0 0                     ; (low: there is a ceiling)
+34   goto_at 8976 429 11482           ; the debate parlor's west end
+41   gate 8976 429 11482 9
+41   gate 8986 427.5 11487 12
+41   gate 8995 426 11492 12
+41   gate 9000.9 424.7 11500 12
+41   gate 9001.4 424.2 11508 13
+41   gate 9000.8 424.2 11517 15
+41   gate 9000.1 424.6 11526 16
+41   gate 8999.2 425.7 11534.5 16
+41   gate 9000.5 428 11546 18
+41   gate 9000.5 430.5 11562 19
+41   gate 8993 431.5 11578 19
+41   gate 8976 430 11590 20
+41   gate 8956 428.5 11597 18
+41   gate 8941 430.5 11599 15 roll 1
+41   gate 8928.5 420 11597.5 13
+41   gate 8918 396 11593 18
+41   gate 8908 366 11590 24
+41   gate 8896 350 11590 23
+41   gate 8882.5 359 11594 21
+41   gate 8871 371 11600.5 19
+41   gate 8862 372.5 11608.5 18
+41   gate 8857 372.5 11619 18
+41   gate 8853 377 11632 17
+41   gate 8847 389 11646 15
+41   film dive
+44   fly
+67   film
+69   return                           ; Y
+98   stop

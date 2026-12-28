@@ -1,0 +1,137 @@
+# Build, unit tests and the release archive: tools\ci.ps1, the same script
+# that runs them on a PC (docs/TESTING.md, "CI"). No game here: the system
+# tests (tools\systest.ps1) are local only.
+#
+# Runs on pushes to main and on pull requests that change the code or the
+# build (not docs-only changes), and by hand (Actions > CI > Run workflow).
+# On a version tag (v0.1.0) it also makes the GitHub release with the archive
+# it built and tested (docs/TESTING.md, "Releases").
+name: CI
+
+on:
+  push:
+    branches: [main]
+    # (The paths below don't count for tags.)
+    tags: ['v[0-9]+.[0-9]+.[0-9]+*']
+    paths:
+      - 'src/**'
+      - 'res/**'
+      - 'build.rs'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'LIBFPV_VERSION'
+      - 'tools/ci.ps1'
+      - 'tools/package.ps1'
+      - 'tools/licenses.ps1'
+      - 'tools/fetch_libfpv.ps1'
+      - '.github/workflows/ci.yml'
+  pull_request:
+    paths:
+      - 'src/**'
+      - 'res/**'
+      - 'build.rs'
+      - 'Cargo.toml'
+      - 'Cargo.lock'
+      - 'LIBFPV_VERSION'
+      - 'tools/ci.ps1'
+      - 'tools/package.ps1'
+      - 'tools/licenses.ps1'
+      - 'tools/fetch_libfpv.ps1'
+      - '.github/workflows/ci.yml'
+  workflow_dispatch:
+
+# A newer push to the same branch cancels the run still going.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      CARGO_TERM_COLOR: always
+      ERFPV_BUILD_NUMBER: ${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Rust toolchain
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+          rustc --version
+
+      # Dependencies and their build outputs (fromsoftware-rs, windows...).
+      - uses: Swatinem/rust-cache@v2
+
+      # libfpv's release binaries for the archive (tools\fetch_libfpv.ps1).
+      - uses: actions/cache@v6
+        with:
+          path: bin
+          key: libfpv-${{ hashFiles('LIBFPV_VERSION', 'tools/fetch_libfpv.ps1') }}
+
+      - name: Build, test, package (tools\ci.ps1)
+        shell: pwsh
+        run: tools\ci.ps1
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: elden-ring-fpv-${{ github.run_number }}
+          path: dist/*.zip
+          if-no-files-found: error
+          retention-days: 14
+
+  # The release of a version tag, with the archive of the job above. Only
+  # this job may write to the repository. It never replaces a release.
+  release:
+    needs: ci
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/download-artifact@v8
+        with:
+          name: elden-ring-fpv-${{ github.run_number }}
+          path: dist
+
+      - name: Make the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+          REPO_URL: ${{ github.server_url }}/${{ github.repository }}
+        run: |
+          # The same name every time, so .../releases/latest/download/elden-ring-fpv.zip
+          # stays the newest.
+          mv dist/elden-ring-fpv-build-"$GITHUB_RUN_NUMBER".zip dist/elden-ring-fpv.zip
+          # The tag's own message (the checkout has the commit only).
+          git fetch --quiet --force --depth 1 origin "refs/tags/$TAG:refs/tags/$TAG"
+          libfpv=$(head -n 1 LIBFPV_VERSION | tr -d '[:space:]')
+          {
+            if [ "$(git cat-file -t "refs/tags/$TAG")" = tag ]; then
+              git for-each-ref --format='%(contents:subject)%0a%0a%(contents:body)' "refs/tags/$TAG"
+              echo
+            fi
+            echo '## Install'
+            echo
+            echo "Download **elden-ring-fpv.zip** below and follow [Install]($REPO_URL/blob/$TAG/README.md#install)"
+            echo "(also in the archive's README.md). [Requirements]($REPO_URL/blob/$TAG/README.md#requirements)."
+            echo
+            echo '> **Offline only.** Start the game through Mod Engine 3 or 2, never from Steam with the mod installed.'
+            echo
+            echo '## This build'
+            echo
+            echo "- build-$GITHUB_RUN_NUMBER of [${GITHUB_SHA:0:12}]($REPO_URL/commit/$GITHUB_SHA), as in F8 > About"
+            echo "- libfpv $libfpv ([release and source code](https://github.com/hammerill/libfpv/releases/tag/v$libfpv))"
+          } > notes.md
+          cat notes.md
+          # A tag with a suffix (v0.2.0-test) is a pre-release, never the latest.
+          kind=--latest
+          case "$TAG" in *-*) kind=--prerelease ;; esac
+          gh release create "$TAG" dist/elden-ring-fpv.zip --verify-tag "$kind" --title "$TAG" --notes-file notes.md

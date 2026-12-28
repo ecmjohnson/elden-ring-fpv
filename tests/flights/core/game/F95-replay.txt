@@ -1,0 +1,43 @@
+;! title Replay: the last flight watched from the next one, in every view, paused and faster; the drone waits and flies on
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect FLIGHT ENDED \(returned\)
+;! expect LAUNCH
+;! expect autotest: replay play 0 -> FPV_OK
+;! expect replay: \d+\.\d s of a flight
+;! expect view: chase
+;! expect view: line of sight
+;! expect replay check: \d{3,} frames: the world as in the flight in (9\d|100)
+;! expect replay: over; back to the drone .*\(0\.\d\d m from where it was\)
+;! expect replay: the flight goes on after
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+;! forbid tunnel guard
+;! forbid panic
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   follow 30 0.6 45                 ; north-east, 30 m over the land
+58   return                           ; Y: the flight ends, and is saved
+75   launch
+77   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+78   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+79   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+81   follow 5 0                       ; the live drone hovers over the launch spot
+90   replay play                      ; F8 > Replay: that flight
+102  set view 1
+108  set view 2                       ; from where its pilot stood
+114  set view 0
+116  replay pause 1
+118  replay pause 0
+119  replay speed 2
+140  replay speed 1
+141  replay stop
+150  follow 5 0                       ; it flies on
+156  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+159  release
+160  end
+166  stop

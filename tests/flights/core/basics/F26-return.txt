@@ -1,0 +1,35 @@
+;! title Y: back to the launch spot, nearby and from 3.3 km away (Liurnia: world shifts, the camera's long jump)
+;! status proven
+;! expect LAUNCH
+;! expect Y: back to the launch spot
+;! expect Y: the launch spot is loaded after
+;! expect FLIGHT ENDED \(returned\)
+;! expect LAUNCH
+;! expect world shift by
+;! expect Y: back to the launch spot \(3\d\d\d m away
+;! expect camera: a \d+ m jump; the far plane held
+;! expect Y: the launch spot is loaded after
+;! expect FLIGHT ENDED \(returned\)
+;! expect camera: the far plane back at
+;! forbid the character died
+;! forbid Y: the launch spot didn't load
+;! timeout 150
+; First: a short flight, then Y. Second: 3.3 km away, over Liurnia by the
+; Academy (world shifts), then Y back to The First Step: the jump that
+; crashed the game's drawing before the far plane was held short after
+; long jumps of the camera.
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 3 0
+36   return
+46   launch
+48   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+49   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+50   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+54   goto_at 9196 450 11994           ; 3.3 km away, over Liurnia (world shifts)
+62   follow 20 0
+80   return
+105  stop

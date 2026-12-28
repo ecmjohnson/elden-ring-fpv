@@ -1,0 +1,25 @@
+;! title Water: into the sea with damage on; drag, a prop broken, repair above the water
+;! status proven
+;! expect LAUNCH
+;! expect water: the drone went in
+;! expect liquids: props
+;! expect repair: drone repaired
+;! expect FLIGHT ENDED
+1    set damage 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   goto_at 8689 245 11541           ; 7 m over Liurnia's lake (water, row 21, at y 237.7;
+                                      ; the sea at 10976, 7667 read as ground, rows 13 and 44, on 2026-12-19)
+30   ch 0 0 -0.7 0 1 1 -1 -1 -1 -1    ; sink into it
+38   repair
+40   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+41   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+43   follow 5 0
+47   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+49   release
+50   end                              ; the shallow sea floor is ground
+56   set damage 0
+57   stop

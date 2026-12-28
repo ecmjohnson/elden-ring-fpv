@@ -1,0 +1,27 @@
+;! title Ruin-Strewn Precipice (m39_20): down into the gorge, in at grace 390002, out to an overworld grace
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m39_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect legacy Enter: done
+;! expect legacy: the drone is over no legacy dungeon
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! forbid the character died
+2    warp 62385000                    ; an overworld grace by the gorge (m60_38_50)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 9508 576 12871           ; 60 m over its grace 390002 (m39_20's origin is 1.3 km away)
+40   follow 15 0                      ; down in the gorge (within 150 m of its graces)
+60   follow 15 0
+80   follow 150 0                     ; straight up out of the gorge first (pitched, it hit its wall)
+95   aim_at 9450 760 13150 0.6        ; north, past grace 63375100 (m60_37_51), 90 m or more
+                                      ; beyond the graces the footprint is drawn around
+135  follow 20 0
+140  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+143  release
+144  end
+150  stop

@@ -1,0 +1,34 @@
+;! title The game's collision meshes: loaded ahead of a fast low flight, no long ticks, the same as the game's rays
+;! status proven
+;! timeout 200
+;! expect LAUNCH
+;! expect mesh: \d+ pieces \(\d+ triangles\) loaded in
+;! expect on_triangles: [1-9]\d*, .* mesh [1-9]\d* pieces
+;! expect mesh 0 pieces \(0 triangles\)
+;! expect mesh [1-9]\d* pieces
+;! expect shapes: of the game's 400 rays \d+ are the same .* [0-4] not
+;! expect FLIGHT ENDED \(landed\) .* \d{3,} m flown
+;! forbid mesh: the worker panicked
+;! forbid fpv_surface_object_\w+:
+;! forbid couldn't be read; its rays stay
+;! forbid tunnel guard
+;! forbid mesh [1-9]\d* pieces \(\d+ triangles\) step [\d.]+ tick \d\d
+; The status line every 2 s has the longest step (the mod's own work for the
+; meshes, on the game's thread), libfpv tick and frame since the last one:
+; compare them with the stretch on rays alone (set mesh 0).
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+28   follow 15 0                      ; hovering: what is there without loading
+36   follow 20 0.8 315                ; north-west, fast, 20 m above the ground
+66   set mesh 0                       ; rays for everything
+78   follow 20 0.8 135                ; back: a 50 m cliff ahead, then no map ground
+86   set mesh 1                       ; loading at speed again
+94   follow 10 0 135                  ; stopping short of the cliff on the way back
+104  set dump_shapes 40               ; a second's freeze: it disarms the drone
+108  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+110  release
+111  end
+116  stop

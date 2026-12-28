@@ -1,0 +1,27 @@
+;! title Raya Lucaria (m14): in, out by the anchor at its west door
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m14_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect legacy Enter: done
+;! expect legacy: the drone is over no legacy dungeon
+;! expect legacy Anchor: done
+;! expect legacy Exit: done
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! forbid the character died
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto 14 80
+60   goto_at 8760 420 11610           ; out of the castle, south-west (where goto left the
+                                      ; drone it sits 14 m over a roof under an overhang)
+62   aim_at 8700 300 11550 0.6        ; down, out over the lake
+115  follow 20 0
+118  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+121  release
+122  end
+128  stop

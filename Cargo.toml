@@ -1,0 +1,94 @@
+[package]
+name = "elden-ring-fpv"
+edition = "2024"
+rust-version = "1.88" # encoding_rs, through fromsoftware-rs
+license = "MIT"
+description = "libfpv for ELDEN RING: fly a Betaflight FPV drone through the Lands Between"
+repository = "https://github.com/ecmjohnson/elden-ring-fpv"
+publish = false
+build = "build.rs"
+
+[lib]
+# The mod's DLL is libfpv_eldenring.dll ("Label the mod libfpv inside the game",
+# libfpv's docs/INTEGRATION.md). libfpv.dll itself keeps its name.
+name = "libfpv_eldenring"
+crate-type = ["cdylib"]
+path = "src/lib.rs"
+
+[features]
+# Test and debug tooling, never in the shipped DLL (tools\package.ps1 builds
+# without it): scripted test flights (autotest.txt), the test commands and
+# switches, the map and parameter dumps, the hardware watchpoint (watch.rs),
+# the watch on the game's heap (heap.rs), the count of memory (memory.rs) and the learning of legacy dungeon doors (libfpv_eldenring_legacy.txt).
+# `tools\deploy.ps1 -DebugTools` and `tools\systest.ps1` build with it. Code
+# behind it needs no unit tests.
+debug-tools = []
+
+[dependencies]
+# fromsoftware-rs pinned by revision: main carries the RVA table of
+# eldenring.exe 2.7.2.0, crates.io 0.14.0 does not. See docs/LICENSING.md.
+eldenring = { git = "https://github.com/vswarte/fromsoftware-rs", rev = "8f76807d4bb5df9e71cedf35592a12cb11c7888c" }
+fromsoftware-shared = { git = "https://github.com/vswarte/fromsoftware-rs", rev = "8f76807d4bb5df9e71cedf35592a12cb11c7888c" }
+glam = "0.30"
+retour = "0.3"
+
+[dependencies.windows]
+version = "0.61"
+features = [
+    "Win32_Foundation",
+    "Win32_Graphics_Direct3D",
+    "Win32_Graphics_Direct3D12",
+    "Win32_Graphics_Direct3D_Fxc",
+    "Win32_Graphics_Dxgi",
+    "Win32_Graphics_Dxgi_Common",
+    "Win32_Graphics_Gdi",
+    "Win32_Media",
+    "Win32_Media_Audio",
+    "Win32_Media_Multimedia",
+    "Win32_Security",
+    "Win32_Storage_FileSystem",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_System_Environment",
+    "Win32_System_LibraryLoader",
+    "Win32_System_Memory",
+    "Win32_System_ProcessStatus",
+    "Win32_System_SystemInformation",
+    "Win32_System_SystemServices",
+    "Win32_System_Threading",
+    "Win32_UI_HiDpi",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+]
+
+[lints.rust]
+# cfg(coverage): set by cargo-llvm-cov (unit test coverage, and the system
+# test coverage build of tools\systest.ps1 -Coverage).
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(coverage)'] }
+
+[lints.clippy]
+# `cargo clippy --release` has nothing to say but for these, which are how this
+# code is written: conditions one inside the other, a detour's type named once
+# at its `transmute`, and Direct3D's long lists of arguments.
+collapsible_if = "allow"
+collapsible_match = "allow"
+missing_transmute_annotations = "allow"
+new_without_default = "allow"
+too_many_arguments = "allow"
+type_complexity = "allow"
+
+[build-dependencies]
+embed-resource = "3"
+
+[profile.release]
+# Never abort on panic in a game mod: unwind, log it, carry on.
+panic = "unwind"
+opt-level = 3
+lto = "thin"
+codegen-units = 4
+debug = "line-tables-only"
+strip = "none"
+
+[profile.dev]
+panic = "unwind"
+opt-level = 1

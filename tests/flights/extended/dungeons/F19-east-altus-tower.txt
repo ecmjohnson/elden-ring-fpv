@@ -1,0 +1,28 @@
+;! title Divine Tower of East Altus (m34_14): in at its top grace, out by its bridge
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m34_14\S+ \(the character
+;! expect the character's collision: \S+ \d+ in m34_14
+; From this start the tower is loaded already: a touchdown takes the
+; character in (2026-12-19). aim_at a point 400 m below put the drone
+; down on the tower: fly out level, then down.
+;! expect legacy: the drone is over no legacy dungeon
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! forbid the character died
+2    warp 65475100                    ; an overworld grace 380 m north of the tower (m60_47_51)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 12162 1476 12642         ; 60 m over its top grace 341401 (goto 34 picks m34_15)
+60   follow 40 0
+80   aim_at 11980 1460 13020 0.8      ; level, out past its bridge's north end (the way out); an
+                                      ; exit starts 130 m or more from its graces, with no ground
+140  follow 40 0
+150  follow 20 0
+153  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+156  release
+157  end
+163  stop

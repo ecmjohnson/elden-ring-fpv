@@ -1,0 +1,38 @@
+;! title Keys as a player presses them: F9 launch, C views, R repair, F9 landing, Y return
+;! status proven
+; The runner holds each key for real (`press`), so the keys go the way a
+; player's do: the window's messages and the key state into the mod, and
+; the game's input, which gets none of them during a flight.
+;! expect LAUNCH
+;! expect dinput: Keyboard button 0x2e held back from the game
+;! expect view: chase
+;! expect view: line of sight
+;! expect view: FPV
+;! expect repair: drone repaired
+;! expect FLIGHT ENDED \(landed\)
+;! expect LAUNCH
+;! expect Y: (back to the launch spot|the character is at the launch spot already)
+;! expect FLIGHT ENDED \(returned\)
+;! forbid launch refused
+;! forbid END refused
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   press F9 0.2                     ; launch from the keyboard
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+30   follow 4 0                       ; hover 4 m up
+34   press C 0.2                      ; chase
+38   press C 0.2                      ; line of sight
+42   press C 0.2                      ; FPV
+46   press R 0.2                      ; repair: upright where it is
+52   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarm
+54   release
+56   press F9 0.2                     ; land: the character under the drone
+70   press F9 0.2                     ; a second flight
+74   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+75   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+76   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+78   follow 4 0.3                     ; away from the launch spot
+86   follow 4 0
+88   press Y 0.2                      ; back to the launch spot
+98   stop

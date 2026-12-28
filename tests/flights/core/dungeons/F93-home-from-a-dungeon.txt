@@ -1,0 +1,26 @@
+;! title Y from inside Stormveil (m10) to a launch spot 700 m away: out by a way out of the castle, home
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy Enter: done
+;! expect parked: the drone sits on
+;! expect Y: back to the launch spot
+;! expect legacy Exit: done
+;! expect Y: the launch spot is loaded
+;! expect FLIGHT ENDED \(returned\)
+;! forbid didn't load
+;! forbid the character died
+; Down at the castle's gate the drone sits on the ground for half a minute,
+; the character in the castle or outside, but not in and out. Then Y: the
+; game loads the open world only once the character is out of the castle.
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 10480 225 9760           ; low by the Stormgate
+31   follow 1 0
+40   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed: it sits there
+41   release
+75   return                           ; Y
+125  stop

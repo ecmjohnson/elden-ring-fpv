@@ -1,0 +1,19 @@
+;! title No "Touch grace" in a flight for the character under the drone, right over a grace
+;! status proven
+;! expect LAUNCH
+;! expect prompts: the game's prompt 6101 isn't shown in a flight
+;! expect FLIGHT ENDED \(landed\)
+;! forbid launch refused
+;! forbid END refused
+2    warp 200103                      ; Enir-Ilim
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   follow 3 0
+28   goto_at 11267.2 670.2 11357.8    ; over its grace, as F84 starts: the character within its reach
+38   set shot 1                       ; no prompt
+40   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarm: falls to the ground
+43   release
+44   end
+52   set shot 2                       ; on foot: "Touch grace"
+56   stop

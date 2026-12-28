@@ -1,0 +1,24 @@
+;! title Y from the overworld back to a launch spot inside Stormveil (m10)
+;! status proven
+;! timeout 200
+;! expect warp to grace 100000 .* in m10_00
+;! expect LAUNCH
+;! expect legacy: the drone is over no legacy dungeon
+;! expect Y: back to the launch spot .*block m10_
+;! expect Y: the launch spot is loaded after
+;! expect FLIGHT ENDED \(returned\)
+;! forbid the character died
+;! forbid Y: the launch spot didn't load
+; A launch in the castle, out east over Limgrave (the exit steps load the
+; overworld and the castle goes), then Y: back into the castle (by its door
+; and a grace, as a flight into it).
+2    warp 100000                      ; a Stormveil grace (m10_00)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   lift 80                          ; above the castle's walls (the courtyard holds it in)
+31   aim_at 10900 330 9700 0.6        ; east, out over Limgrave
+85   follow 30 0                      ; hover out there
+95   return
+130  stop

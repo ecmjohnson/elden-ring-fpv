@@ -1,0 +1,22 @@
+;! title A flight that starts in the Haligtree (m15, not enterable from the air): stays on its floors
+;! status proven
+;! expect warp to grace 150000 .* in m15_00
+;! expect LAUNCH
+;! expect touch #\d+ .*hit \w+ \d+ in m15_
+;! expect FLIGHT ENDED \(landed\)
+;! forbid legacy: the drone is over m15
+;! forbid legacy (Enter|Door|Anchor|Exit):
+;! forbid the character died
+;! forbid END refused
+;! forbid cleanup timeout
+2    warp 150000                      ; a Haligtree grace (row 150000, m15_00_00)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+30   follow 8 0.3 0                   ; low, north, over its floors
+40   follow 8 0                       ; hover (8 m north of the grace)
+44   end                              ; F9 while hovering: a few metres on, the
+                                      ; branch ends over a drop of 500 m+
+48   release
+54   stop

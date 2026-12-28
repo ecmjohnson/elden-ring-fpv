@@ -1,0 +1,22 @@
+;! title Lava: props burn within half a second of Mt Gelmir's lava
+;! status proven
+;! expect LAUNCH
+;! expect liquids: props .*material 7
+;! expect FLIGHT ENDED
+1    set damage 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   goto_at 8973 838 13485           ; over the lava lake (823-825 m)
+30   ch 0 0 -0.7 0 1 1 -1 -1 -1 -1    ; down into it
+38   repair
+40   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+41   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+43   goto_at 8973 900 13400
+45   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+47   release
+48   end
+54   set damage 0
+55   stop

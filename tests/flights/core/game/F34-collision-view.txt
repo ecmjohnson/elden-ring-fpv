@@ -1,0 +1,38 @@
+;! title libfpv's collision view (x-ray) from the start, in the FPV, chase and LOS views
+;! status proven
+;! timeout 120
+; libfpv draws what the drone collides with over the game's picture, from
+; the camera of the view libfpv is told: the mod's LOS view is libfpv's
+; pilot view, with the mod's camera (at the launch spot) as the listener.
+; The log shows each view; a look at the screen shows the lines on the
+; rocks and the ground in each. libfpv draws the triangles on the CPU: with
+; all of those within 40 m it stretched this flight of 55 s to 105 s at 14
+; frames a second, so while it draws many it gets the near ones only
+; (src/mesh.rs), on a smaller display (src/input.rs). At least 42 frames a
+; second over the whole flight (47 on 2026-12-22).
+;! ini collision_view = xray
+;! expect config: .*collision_view: "xray"
+;! expect LAUNCH
+;! expect mesh: libfpv's overlay draws \d+ vertices
+;! expect view: chase
+;! expect view: line of sight
+;! expect view: FPV
+;! expect view: chase
+;! expect FLIGHT ENDED \(landed\) after 5\d\.\d s, (2[5-9]|[3-9]\d)\d\d ticks
+1    set dump_config 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 6 0.3                     ; up and away from the launch
+36   follow 6 0
+38   set view 1
+48   set view 2
+58   set view 0
+62   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed: down onto the rocks
+63   release
+68   set view 1                       ; on the ground: the ray planes under it
+76   set view 0
+77   end
+82   stop

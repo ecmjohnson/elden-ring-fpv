@@ -1,0 +1,17 @@
+;! title The Realm of Shadow (m61): a flight from the Gravesite Plain
+;! status proven
+;! expect LAUNCH
+;! expect force block: m61_46_40
+;! expect force block: m61_46_41
+;! expect FLIGHT ENDED \(landed\)
+2    warp 61464000                    ; the Gravesite Plain grace (m61_46_40)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   follow 30 0.4 0                  ; north
+70   follow 30 0
+73   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+76   release
+77   end
+83   stop

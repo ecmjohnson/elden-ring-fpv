@@ -1,0 +1,23 @@
+;! title Settings from libfpv_eldenring.ini: no video feed (the lens's own FOV correction), no sound, the drone carried 2 m up
+;! status proven
+; The ini is read at the start of the game: the runner starts a game
+; session of its own for the plans with `;! ini` lines.
+;! ini video_feed = 0
+;! ini audio = 0
+;! ini carry_height = 2.0
+;! expect config: .*video_feed: false, audio: false, carry_height: 2\.0
+;! expect LAUNCH
+;! expect FLIGHT ENDED \(landed\)
+;! forbid render: video feed targets
+1    set dump_config 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+28   follow 5 0.3
+40   follow 5 0
+44   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+46   release
+47   end
+52   stop

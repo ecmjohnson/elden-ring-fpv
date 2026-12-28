@@ -1,0 +1,25 @@
+;! title F and Y from 3.3 km away (Liurnia): the goggles off at The First Step, back to the drone, then Y: the camera's long jumps
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect F: goggles off: the character goes back to the launch spot \(3\d\d\d m
+;! expect view: pilot \(F\)
+;! expect camera: a \d+ m jump
+;! expect F: back to the drone \(3\d\d\d m away\)
+;! expect Y: back to the launch spot
+;! expect FLIGHT ENDED \(returned\)
+;! expect camera: the far plane back at
+;! forbid the character died
+; Each long jump of the camera (the test's warp to Liurnia, F there and
+; back, Y) holds the far plane short for a moment: without it, the
+; game's drawing panicked on Y from here.
+2    warp 61423601                    ; The First Step (Limgrave)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 9196 450 11994           ; over Liurnia, by the mausoleum's walk
+50   press F 0.2                      ; goggles off: the character back at The First Step
+66   press F 0.2                      ; back to the drone in Liurnia
+80   press Y 0.2                      ; Y: back to The First Step
+105  stop

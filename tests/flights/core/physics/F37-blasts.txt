@@ -1,0 +1,28 @@
+;! title Blasts: an explosion under the drone breaks its props; one farther off only blows it
+;! status proven
+;! timeout 150
+;! expect LAUNCH
+;! expect bullet 156 made
+;! expect blast: bullet 156 3\.\d m from the drone, radius 3\.5 m: the props hit
+;! expect bullet 4 made
+;! expect blast: bullet 4 [78]\.\d m from the drone, radius 5\.0 m$
+;! expect FLIGHT ENDED
+; `set bullet` makes the game's own bullet (a BulletParam row) under the drone.
+2    warp 61423601                    ; The First Step
+22   set blast_rows 20
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+29   set damage 1
+30   goto_home 0 20 30                ; 30 m out, 20 m up: the stand-in
+34   set view 1
+35   set bullet 156                   ; 3.5 m radius, 3 m under the drone
+35   set shot 1
+36   set shot 2
+42   set bullet_dy -8
+43   set bullet 4                     ; 5 m radius, 8 m under it: a gust only
+44   set shot 3
+50   set damage 0
+52   end
+65   stop

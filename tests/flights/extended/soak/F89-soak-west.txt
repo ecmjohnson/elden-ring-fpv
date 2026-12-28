@@ -1,0 +1,40 @@
+;! title Soak: round the west, from the Weeping Peninsula over the sea, Liurnia, Mt Gelmir and Altus, 3 laps of 16 km; nothing grows
+;! status proven
+;! timeout 4200
+;! minutes 45
+;! libfpv batteryDrain = false
+;! libfpv rcLink = false
+;! libfpv recordMemoryMinutes = 1
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect cruise: done: 3 laps, .* stuck [0-6] times
+;! expect memory: nothing grows
+;! expect FLIGHT ENDED \(returned\)
+;! forbid tunnel guard
+;! forbid cleanup timeout
+;! forbid the character died
+2    warp 61423601                 ; The First Step (Limgrave, m60_42_36)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 30 0
+28   set quiet 1                       ; the land, not the fights
+40   gate 11046 110 7820           ; the south of the Weeping Peninsula
+40   gate 9800 200 8600            ; the sea
+40   gate 8477 240 10290           ; the south-west of Liurnia
+40   gate 8465 260 11284           ; its west
+40   gate 8647 520 12824           ; Mt Gelmir
+40   gate 9334 1010 13850          ; its north
+40   gate 10574 890 13882          ; the north of Altus
+40   gate 10349 830 13451          ; the Windmill Village
+40   gate 9536 790 13367           ; the west of Altus
+40   gate 9224 330 12452           ; down to the north of Liurnia
+40   gate 9462 400 11799           ; the lake
+40   gate 9374 250 10777           ; its south
+40   gate 10021 300 10373          ; the cliffs
+40   gate 10700 150 9900           ; Stormhill
+40   gate 10746 100 9133           ; The First Step
+40   cruise 60 26 3               ; the clock stands still until it is done
+50   return                           ; Y: back to the launch spot
+90   set quiet 0
+90   stop

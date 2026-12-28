@@ -1,0 +1,23 @@
+;! title Y when nothing leads back to the launch spot (the steps into dungeons off): the game's own warp to its nearest lit grace
+;! status proven
+;! timeout 260
+;! expect LAUNCH
+;! expect Y: waiting .* not the launch spot's map yet
+;! expect the game takes the character to the grace 21011951 in m21_01_00_00
+;! expect FLIGHT ENDED \(the player is gone\)
+;! expect hit .* -> .* in m21_01_00_00\)
+;! forbid the character died
+;! forbid cleanup timeout
+2    warp 210101                      ; Shadow Keep: Storehouse, First Floor (m21_01)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   follow 2 0 0                     ; (low: there is a ceiling)
+34   goto_at 12399.2 690 11983.5      ; out into the keep
+54   goto_at 12413 700 11500          ; and out of that, over the land south of it
+70   goto_at 12413 700 11000
+90   set legacy_entry 0
+92   return                           ; Y: 30 s, then the warp
+150  release
+158  set legacy_entry 1
+162  stop

@@ -1,0 +1,19 @@
+;! title Landing after a world shift (a 1 km jump), from 20 m, with no fall damage
+; Still to add: F9 refused over the void (a place with no floor within
+; 1.5 km under the drone is not found yet: the sea and lakes are floors).
+;! status proven
+;! expect LAUNCH
+;! expect world shift by
+;! expect FLIGHT ENDED \(landed\)
+;! forbid the character died
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.3 0 1 1 -1 -1 -1 -1
+30   goto_at 10690 130 9300           ; back over Limgrave, 1 km+ away (a world shift); the ground is about 92 m up
+36   follow 20 0
+40   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; falls from 20 m
+44   release
+45   end
+52   stop

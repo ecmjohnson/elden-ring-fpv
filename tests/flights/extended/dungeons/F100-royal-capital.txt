@@ -1,0 +1,44 @@
+;! title Leyndell, Royal Capital (m11_00): out over its north gate to the Altus Plateau, from there in over its west wall, and out the same way
+;! save one before Maliketh, with some graces of Leyndell, Royal Capital, lit
+;! status proven
+;! timeout 420
+;! expect LAUNCH
+;! expect legacy: the drone is over no legacy dungeon
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! expect LAUNCH
+;! expect legacy Door: done
+;! expect legacy Enter: done .* in m11_00_00_00
+;! expect legacy: the drone is over no legacy dungeon
+;! expect legacy Exit: done
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m60_
+;! forbid the character died
+;! forbid tunnel guard
+; (No warp to the plateau: the game doesn't find its graces from this save.)
+2    warp 110001                      ; the capital: the game puts the character inside its main gate
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   lift 55                          ; over the walls
+31   aim_at 11500 1130 13600 0.5      ; out to the north
+70   aim_at 10850 1130 13250 0.7      ; round to the west, over the Altus Plateau
+112  aim_at 10780 1060 13150 0.7
+138  follow 4 0
+146  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+150  release
+151  end                              ; on the plateau, below the west wall
+160  launch
+162   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+163   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+164   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+166  lift 230
+167  aim_at 11330 1140 12970 0.7      ; in over the wall
+225  follow 30 0
+240  aim_at 10780 1140 13150 0.7      ; and out again
+300  follow 20 0
+306  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+310  release
+311  end
+318  stop

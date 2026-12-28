@@ -1,0 +1,29 @@
+;! title Belurat (m20_00): in over grace 200002 (on its floor under the drone, or at a grace), out by its west grace
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect legacy: the drone is over m20_\S+ \(not loaded
+;! expect legacy Door: done
+;! expect hit .* -> .* in m20_00_00_00\)
+;! expect legacy: the drone is over no legacy dungeon
+;! expect legacy Exit: done
+;! expect FLIGHT ENDED \(landed\)
+;! expect player's block: m61_
+;! forbid the character died
+2    warp 61464000                    ; the Gravesite Plain (m61_46_40), 1 km south-east
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 11366 573 11061          ; 80 m over its grace 200002 (its map origin is outside its graces)
+60   follow 40 0
+80   aim_at 11030 650 11100 0.6       ; west, 240 m past its west grace: no ground there once the
+                                      ; drone is past Belurat's floors, so the exit at its door
+                                      ; (about t 116 on 2026-12-19); at y 560 it ran into the ground
+120  aim_at 11400 560 10900 0.6       ; back to 160 m south of its graces, by its door: the overworld
+                                      ; west of Belurat didn't load in 40 s after the exit
+175  follow 20 0
+178  ch 0 0 -1 0 -1 1 -1 -1 -1 -1
+181  release
+182  end
+188  stop

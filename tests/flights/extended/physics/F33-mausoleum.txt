@@ -1,0 +1,39 @@
+;! title Moving surfaces: a drone set down on a walking mausoleum rides it (Liurnia, north-east of the Academy)
+;! status proven
+;! timeout 240
+;! expect LAUNCH
+;! expect mover: body \d+ moved .* since the last scan
+;! expect over_mover: body \d+
+;! expect ride: the drone at
+;! expect the drone rode the mover
+;! expect Y: back to the launch spot \(3\d\d\d m away
+;! expect camera: a \d+ m jump; the far plane held
+;! expect FLIGHT ENDED \(returned\)
+;! forbid the character died
+; The walking mausoleum north-east of the Academy of Raya Lucaria (the save
+; still has it). The game moves its collision as a body without a motion
+; of its own (by its transform): two scans of the bodies around find it
+; as the highest one that moved. The drone, disarmed on its top, must
+; stay on it while it walks. Then Y: back to The First Step (3.3 km; the
+; next plan's grace warp failed three times from the lake). That Y
+; crashed the game before the far plane was held short after long jumps
+; of the camera.
+2    warp 61423601                    ; The First Step (Limgrave)
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   ch 0 0 -0.2 0 1 1 -1 -1 -1 -1
+30   goto_at 9196 450 11994           ; over Liurnia, by the mausoleum's walk
+50   set face_chr 4355                ; by the soldiers walking with it (c4355)
+55   set face_chr 4355
+62   set scan_movers 150
+64   set scan_movers 150
+66   set scan_movers 150
+67   set over_mover 6                 ; 6 m over its top
+68   follow 0.5 0                     ; down onto it, quickly: it walks on
+71   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed on top
+72   release
+75   set ride_check 1
+97   set ride_check 2
+99   return                           ; Y: back to The First Step
+125  stop

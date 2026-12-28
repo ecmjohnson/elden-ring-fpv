@@ -1,0 +1,112 @@
+;! title Through Midra's Manse: 0.3 km between its walls
+;! status proven
+;! timeout 198
+;! libfpv cameraUptilt = 10
+;! libfpv videoNoise = false
+;! expect LAUNCH
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect fly: done: .*at most [0-2]\.\d+ m off .* 0 hits, [0-2]\.\d m from its end
+;! expect inspect: the path: .* [0-4] over 100 ms
+;! expect FLIGHT ENDED \(returned\)
+;! expect inspect: the flight: (1\d|[2-9]\d) of the \d+ rooms of m28_00_00_00
+;! forbid cleanup timeout
+;! forbid the character died
+;! forbid rooms: .* stay as they are
+2    warp 280002                      ; Midra's Manse
+24   launch
+26   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed, angle mode (the arm switch off first)
+27   ch 0 0 -1 0 1 1 -1 -1 -1 -1      ; armed, throttle idle
+28   follow 3 0
+28   set quiet 1                       ; the rooms, not the fights
+29   film flight
+30   goto_at 12492.2 -548.8 10346.8   ; from grace 280002
+35   gate 12492.2 -548.8 10346.8 5.8
+35   gate 12489.4 -548.0 10346.9 5.4
+35   gate 12485.4 -548.5 10347.5 3.5
+35   gate 12482.5 -548.0 10347.8 5.5
+35   gate 12479.5 -547.6 10348.2 4.2
+35   gate 12477.5 -549.6 10348.4 4.2
+35   gate 12477.6 -552.6 10348.3 4.3
+35   gate 12482.8 -558.6 10347.0 4.3
+35   gate 12483.1 -562.5 10347.3 4.1
+35   gate 12483.5 -564.5 10347.5 3.4
+35   gate 12485.3 -565.2 10347.4 3.4
+35   gate 12488.1 -565.0 10346.7 3.9
+35   gate 12489.1 -563.9 10345.4 4.4
+35   gate 12488.6 -560.7 10341.7 5.6
+35   gate 12489.3 -557.0 10340.6 6.0
+35   gate 12490.5 -554.2 10340.3 4.3
+35   gate 12490.7 -552.8 10339.1 4.8
+35   gate 12490.4 -551.8 10337.3 4.6
+35   gate 12489.8 -552.0 10330.4 7.7
+35   gate 12486.8 -551.9 10324.1 5.2
+35   gate 12485.2 -552.5 10323.0 4.5
+35   gate 12483.3 -552.6 10322.6 3.3
+35   gate 12480.3 -552.5 10322.8 4.9
+35   gate 12466.3 -551.7 10324.5 8.5
+35   gate 12458.3 -551.9 10324.2 5.4
+35   gate 12455.4 -552.5 10324.0 3.4
+35   gate 12450.4 -552.5 10324.5 5.9
+35   gate 12440.3 -556.8 10325.7 5.5
+35   gate 12438.5 -557.6 10325.9 4.2
+35   gate 12434.7 -557.5 10327.1 3.9
+35   gate 12433.7 -557.1 10328.7 4.7
+35   gate 12433.8 -555.7 10336.6 8.3
+35   gate 12433.4 -558.1 10347.4 9.0
+35   gate 12433.2 -559.2 10351.2 9.0
+35   fly
+71   goto_at 12507.8 -565.8 10351.2   ; from grace 280001
+76   gate 12507.8 -565.8 10351.2 6.7
+76   gate 12508.6 -565.1 10357.2 8.4
+76   gate 12509.5 -565.3 10364.2 5.2
+76   gate 12510.0 -565.9 10368.2 6.7
+76   gate 12510.6 -568.2 10373.8 5.7
+76   gate 12510.5 -568.2 10375.8 4.8
+76   gate 12508.8 -568.2 10378.2 6.4
+76   fly
+88   goto_at 12496.8 -551.8 10258.8   ; from grace 280000
+93   gate 12496.8 -551.8 10258.8 6.7
+93   gate 12497.1 -551.2 10264.8 9.0
+93   gate 12498.2 -551.2 10279.1 9.0
+93   gate 12500.3 -551.2 10293.2 9.0
+93   gate 12501.2 -551.2 10298.2 9.0
+93   fly
+105  goto_at 12538.2 -557.8 10348.8   ; where no grace is near
+110  gate 12538.2 -557.8 10348.8 5.1
+110  gate 12539.6 -559.9 10350.4 5.3
+110  gate 12543.8 -563.8 10351.8 4.2
+110  gate 12545.3 -564.6 10351.0 4.7
+110  gate 12547.2 -564.9 10348.6 5.7
+110  gate 12548.8 -565.2 10347.6 4.5
+110  gate 12549.7 -565.3 10345.9 3.5
+110  gate 12549.4 -565.2 10342.9 4.3
+110  gate 12550.3 -564.5 10341.3 4.6
+110  gate 12556.7 -560.5 10338.7 8.3
+110  gate 12564.2 -556.7 10335.7 5.6
+110  gate 12566.0 -555.6 10333.6 4.9
+110  gate 12565.4 -554.2 10330.0 5.0
+110  gate 12564.6 -552.9 10328.8 4.5
+110  gate 12564.2 -550.1 10328.0 3.4
+110  gate 12565.1 -549.0 10326.6 4.3
+110  gate 12565.5 -548.7 10324.7 4.9
+110  gate 12565.7 -549.1 10320.8 3.8
+110  gate 12565.6 -549.5 10318.8 5.2
+110  gate 12564.9 -556.6 10307.9 7.0
+110  gate 12565.1 -559.9 10304.2 4.6
+110  gate 12565.6 -563.4 10302.4 4.9
+110  gate 12567.5 -564.8 10300.7 5.7
+110  gate 12568.6 -565.3 10299.1 5.1
+110  gate 12569.4 -565.6 10297.3 3.9
+110  gate 12573.2 -565.5 10296.3 4.4
+110  gate 12581.8 -563.4 10294.5 5.9
+110  gate 12584.2 -563.8 10292.8 7.1
+110  fly
+138  film
+138  return                           ; Y: back to the launch spot
+162  set quiet 0
+162  stop

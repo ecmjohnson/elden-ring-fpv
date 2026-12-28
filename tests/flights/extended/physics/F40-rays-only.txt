@@ -1,0 +1,24 @@
+;! title mesh = 0: libfpv's world by rays alone; a hover, a wall, the ground
+;! status proven
+;! timeout 120
+;! ini mesh = 0
+;! expect config: .*mesh: false
+;! expect LAUNCH
+;! expect on_triangles: 0, .* mesh 0 pieces
+;! expect FLIGHT ENDED \(landed\) .* \d{2,} m flown
+;! forbid mesh: \d+ pieces
+;! forbid on_triangles: [1-9]
+1    set dump_config 1
+2    warp 61423601                    ; The First Step (Limgrave, m60_42_36)
+22   launch
+24   ch 0 0 -1 0 -1 1 -1 -1 -1 -1    ; disarmed, angle mode (the arm switch off first)
+25   ch 0 0 -1 0 1 1 -1 -1 -1 -1     ; armed, throttle idle
+26   ch 0 0 -0.4 0 1 1 -1 -1 -1 -1
+28   follow 2.5 0                     ; hover low, near walls
+32   ram 15
+32.1 ch 0 1 -0.4 0 1 1 -1 -1 -1 -1    ; full pitch into it
+36   ch 0 -1 0.1 0 1 1 -1 -1 -1 -1    ; and away
+39   ch 0 0 -1 0 -1 1 -1 -1 -1 -1     ; disarmed: down onto the ground
+45   release
+46   end
+51   stop
